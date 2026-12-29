@@ -6,6 +6,10 @@ SisaBaik merupakan aplikasi berbasis web untuk mengelola penawaran makanan berle
 
 Pengembangan aplikasi mencakup integrasi frontend dan backend, pengelolaan data menggunakan database PostgreSQL, serta persiapan konfigurasi aplikasi untuk lingkungan produksi.
 
+**Link Aplikasi:** https://sisabaik-api-r57q.onrender.com
+
+Aplikasi telah berhasil di-deploy menggunakan Render dan dapat diakses secara online.
+
 ## 2. Teknologi yang Digunakan
 
 - Node.js dan npm
@@ -17,6 +21,7 @@ Pengembangan aplikasi mencakup integrasi frontend dan backend, pengelolaan data 
 - Neon PostgreSQL sebagai database cloud
 - Git dan GitHub
 - REST API
+- Render sebagai platform deployment
 
 ## 3. Fitur Aplikasi
 
@@ -186,14 +191,23 @@ Source code proyek dikelola menggunakan Git dan GitHub.
 
 ### C. Konfigurasi Deployment
 
-Konfigurasi aplikasi untuk lingkungan produksi mencakup:
+Aplikasi SisaBaik di-deploy menggunakan Render sebagai platform hosting backend sekaligus penyajian frontend, sedangkan database cloud menggunakan Neon PostgreSQL.
 
-- Runtime Node.js.
-- Instalasi dependensi backend dan frontend.
-- Proses build frontend.
-- Perintah menjalankan aplikasi menggunakan `npm start`.
-- Pengaturan variabel lingkungan untuk koneksi database, autentikasi, dan konfigurasi server.
-- Penggunaan koneksi SSL untuk database cloud.
+Informasi deployment:
+
+- **Platform hosting:** Render
+- **Database cloud:** Neon PostgreSQL
+- **Runtime:** Node.js
+- **Build command:** `npm ci && npm --prefix frontend ci --include=dev && npm run build`
+- **Start command:** `npm run start`
+- **Frontend:** Vue.js 3 yang di-build ke folder `frontend/dist`.
+- **Backend:** Express.js yang menyajikan frontend dan REST API.
+- **Database:** Neon PostgreSQL dengan koneksi SSL.
+- **Paket Render:** Hobby.
+
+Variabel lingkungan produksi dikonfigurasi melalui dashboard Render untuk menjaga keamanan kredensial dan informasi koneksi database.
+
+**Link Deployment:** https://sisabaik-api-r57q.onrender.com
 
 ### D. Hasil Pengujian
 
